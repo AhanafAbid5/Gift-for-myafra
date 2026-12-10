@@ -378,78 +378,6 @@ main{position:relative;z-index:1;width:100%;display:grid;place-items:center}
   color:var(--ink-soft);
 }
 
-/* Mini-game styles (Soft Watercolor & Ink Theme) */
-.hud{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:8px;
-  padding:8px 14px;
-  border-bottom:1px solid var(--border-soft);
-  background:rgba(245, 224, 212, 0.65);
-  font:italic 600 14px "Cormorant Garamond", serif;
-  color:var(--ink);
-}
-.hud b{color:var(--rose-deep);font-weight:700}
-#gameField{
-  position:relative;
-  height:260px;
-  background:
-    radial-gradient(circle at 50% 30%, rgba(242, 198, 182, 0.45), transparent 62%),
-    radial-gradient(circle at 20% 80%, rgba(164, 181, 151, 0.22), transparent 55%),
-    linear-gradient(180deg, #fdf7f1 0%, #f6e5d8 100%);
-  overflow:hidden;
-  touch-action:none;
-  user-select:none;
-}
-#gameField.shake{animation:shake .24s ease}
-@keyframes shake{
-  0%,100%{transform:translateX(0)}
-  25%{transform:translateX(-6px)}
-  75%{transform:translateX(6px)}
-}
-.drop{
-  position:absolute;
-  top:-36px;
-  font-size:22px;
-  line-height:1;
-  cursor:pointer;
-  padding:4px;
-  background:transparent;
-  border:none;
-  transform:translate(-50%, 0);
-  filter:drop-shadow(0 3px 6px rgba(74, 55, 48, 0.25));
-}
-.basket{
-  position:absolute;
-  bottom:10px;
-  left:50%;
-  transform:translateX(-50%);
-  padding:4px 14px;
-  border-radius:999px;
-  background:rgba(255, 250, 244, 0.9);
-  border:1.2px solid var(--border);
-  font:italic 600 12.5px "Playfair Display", serif;
-  color:var(--ink-soft);
-  pointer-events:none;
-}
-.game-banner{
-  position:absolute;
-  inset:0;
-  display:grid;
-  place-items:center;
-  padding:18px;
-  background:rgba(253, 246, 239, 0.92);
-  backdrop-filter:blur(4px);
-  z-index:4;
-}
-.game-banner p{
-  margin:0 0 14px;
-  font:italic 500 17px/1.48 "Playfair Display", serif;
-  color:var(--ink);
-}
-.game-banner b{color:var(--rose-deep)}
-
 .rule{
   display:flex;
   align-items:center;
@@ -712,7 +640,7 @@ main{position:relative;z-index:1;width:100%;display:grid;place-items:center}
 }
 
 @media (prefers-reduced-motion:reduce){
-  .blossom-wrap,.cur,.petal,#gameField.shake,.branch-top-left,.branch-bottom-right,
+  .blossom-wrap,.cur,.petal,.branch-top-left,.branch-bottom-right,
   .ring-stage.animate .ring-aura,
   .ring-stage.animate .tree-canopy,
   .ring-stage.animate .paw-group,
@@ -802,6 +730,61 @@ main{position:relative;z-index:1;width:100%;display:grid;place-items:center}
 @keyframes ringIn{from{opacity:0;transform:scale(.5) rotate(-25deg)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.ring-g,.end-ringline,.glint{opacity:1}.heart-g{opacity:0}.go .heart-g,.go .ring-g,.go .end-ripple,.go .glint,.go .end-ringline{animation:none}}
 .why-card{min-height:230px}
+
+/* Party games: hub, match, scratch, pop */
+.wish.tall{min-height:58px}
+.paw-group{cursor:pointer}
+.tiles{display:grid;gap:12px;margin:14px 0 6px}
+.tile{position:relative;display:grid;grid-template-columns:62px 1fr;gap:12px;align-items:center;width:100%;box-sizing:border-box;margin:0;padding:10px 14px 10px 10px;border:1.5px solid var(--border);border-radius:14px;background:radial-gradient(circle at 92% 18%,rgba(242,198,182,.45),transparent 52%),linear-gradient(160deg,#fffaf4,#f6e2d6);box-shadow:0 3px 0 rgba(74,55,48,.16);color:var(--ink);text-align:left;cursor:pointer;transition:transform .15s,box-shadow .15s;-webkit-tap-highlight-color:transparent}
+.tile:hover{transform:translateY(-2px);box-shadow:0 5px 0 rgba(74,55,48,.14)}
+.tile:active{transform:translateY(2px);box-shadow:none}
+.tile:focus-visible{outline:2px solid var(--rose-deep);outline-offset:3px}
+.tile svg{width:62px;height:62px;display:block}
+.tile b{display:block;font:italic 600 18px/1.2 "Playfair Display",Georgia,serif}
+.tile small{display:block;margin-top:3px;font:500 15px/1.3 "Cormorant Garamond",serif;color:var(--ink-soft)}
+.tile .stamp{position:absolute;top:-9px;right:-4px;padding:0 9px;border:1.4px solid var(--rose-deep);border-radius:8px;background:#fffaf4;font:700 16px/1.35 "Caveat",cursive;font-style:normal;color:var(--rose-deep);transform:rotate(6deg);opacity:0;transition:opacity .3s}
+.tile.done .stamp{opacity:1}
+
+.mm-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:10px 0 6px}
+.mm-card{position:relative;aspect-ratio:3/4;margin:0;padding:0;border:0;background:none;perspective:700px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.mm-card:focus-visible{outline:2px solid var(--rose-deep);outline-offset:3px;border-radius:12px}
+.mm-in{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.3,.7,.3,1)}
+.mm-card.flip .mm-in{transform:rotateY(180deg)}
+.mm-face{position:absolute;inset:0;display:grid;place-items:center;box-sizing:border-box;border:1.5px solid var(--border);border-radius:12px;box-shadow:0 3px 0 rgba(74,55,48,.16);-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.mm-top{background:radial-gradient(circle at 30% 22%,rgba(255,255,255,.65),transparent 52%),linear-gradient(160deg,#fbe4d9,#f0c4b3)}
+.mm-top::after{content:"";position:absolute;inset:5px;border:1px dashed rgba(74,55,48,.35);border-radius:8px;pointer-events:none}
+.mm-pic{background:#fffcf8;transform:rotateY(180deg)}
+.mm-face svg{width:62%;height:auto;display:block}
+.mm-card.done .mm-pic{background:linear-gradient(160deg,#fffcf8,#fbe6e8);border-color:var(--rose-deep);box-shadow:0 0 0 2px var(--rose-glow),0 3px 0 rgba(74,55,48,.16)}
+.mm-card.done{animation:mmPulse .6s ease}
+@keyframes mmPulse{50%{transform:scale(1.07)}}
+
+.tickets{display:grid;gap:12px;margin:12px 0 6px}
+.ticket{position:relative;min-height:96px;box-sizing:border-box;border:1.5px solid var(--border);border-radius:14px;overflow:hidden;background:radial-gradient(circle at 12% 20%,rgba(242,198,182,.35),transparent 50%),#fffcf8;box-shadow:0 3px 0 rgba(74,55,48,.16);text-align:left}
+.ticket::before{content:"";position:absolute;inset:5px;border:1px dashed rgba(74,55,48,.3);border-radius:10px;pointer-events:none}
+.tk-body{position:relative;min-height:96px;box-sizing:border-box;display:grid;grid-template-columns:52px 1fr;gap:10px;align-items:center;padding:10px 18px 10px 16px}
+.tk-ico{font-size:34px;line-height:1;text-align:center}
+.tk-t{font:italic 600 18px/1.15 "Playfair Display",Georgia,serif;color:var(--ink)}
+.tk-s{margin-top:3px;font:500 15px/1.28 "Cormorant Garamond",serif;color:var(--ink-soft)}
+.tk-cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:crosshair;transition:opacity .7s ease}
+.tk-cv:focus-visible{outline:2px solid var(--rose-deep);outline-offset:-4px}
+.ticket.clear .tk-cv{opacity:0;pointer-events:none}
+
+.book{margin:2px 0 12px;text-align:left}
+.book summary{cursor:pointer;font:italic 600 16px "Playfair Display",Georgia,serif;color:var(--ink-soft);list-style-position:inside}
+.book ol{margin:8px 0 0;padding:10px 14px 10px 34px;max-height:180px;overflow:auto;border:1.5px dashed var(--border);border-radius:12px;background:#fffcf8;font:500 16px/1.5 "Cormorant Garamond",serif;color:var(--ink)}
+.book ol:empty::before{content:"nothing yet, go scratch one";margin-left:-20px;color:var(--ink-soft)}
+.hp-arena{position:relative;height:300px;margin:10px 0 6px;border:1.5px solid var(--border);border-radius:14px;overflow:hidden;background:radial-gradient(ellipse at 24% 26%,rgba(238,182,164,.5),transparent 55%),radial-gradient(ellipse at 80% 78%,rgba(164,181,151,.26),transparent 50%),linear-gradient(165deg,#fcf4ec,#f3dccd);box-shadow:inset 0 0 22px rgba(214,157,138,.28);user-select:none;-webkit-user-select:none}
+.hp{position:absolute;bottom:-60px;width:52px;height:48px;margin:0;padding:0;border:0;background:none;cursor:pointer;z-index:1;animation:hpRise var(--dur,8s) linear forwards;-webkit-tap-highlight-color:transparent}
+.hp i{display:block;width:100%;height:100%;animation:hpSway var(--sw,2.4s) ease-in-out infinite alternate}
+.hp svg{display:block;width:100%;height:100%;filter:drop-shadow(0 3px 4px rgba(185,85,105,.28))}
+.hp:focus-visible{outline:2px solid var(--rose-deep);outline-offset:4px;border-radius:12px}
+@keyframes hpRise{to{transform:translateY(calc(-1 * var(--h,390px)))}}
+@keyframes hpSway{from{transform:translateX(-9px) rotate(-6deg)}to{transform:translateX(9px) rotate(6deg)}}
+.hp-word{position:absolute;z-index:2;pointer-events:none;white-space:nowrap;transform:translate(-50%,-50%);font:600 27px/1 "Caveat",cursive;color:var(--rose-deep);text-shadow:0 0 8px #fffaf4,0 0 3px #fffaf4;animation:hpWord 1.3s ease-out forwards}
+@keyframes hpWord{0%{opacity:0;transform:translate(-50%,-50%) scale(.7)}20%{opacity:1}100%{opacity:0;transform:translate(-50%,-190%) scale(1.1)}}
+#hpBars i{width:14px}
+@media (prefers-reduced-motion:reduce){.mm-in{transition:none}.mm-card.done{animation:none}.tk-cv{transition:none}.hp,.hp i,.hp-word{animation:none}}
 </style>
 </head>
 <body>
@@ -967,48 +950,6 @@ main{position:relative;z-index:1;width:100%;display:grid;place-items:center}
   <p class="small" id="hint"></p>
 </section>
 
-<!-- SCREEN 3.5: HARD MINI GAME -->
-<section class="screen" id="sGame" hidden>
-  <p class="eyebrow">hard mode · fast winds &amp; decoys</p>
-  <div class="win">
-    <div class="bar">
-      <div class="dots"><i></i><i></i><i class="bloom"></i></div>
-      <b>blossom catch · hard</b>
-    </div>
-    <div class="hud">
-      <span>pts: <b id="score">0</b>/<b>12</b></span>
-      <span>lives: <b id="lives">♥♥♥</b></span>
-      <span>time: <b id="timer">20</b>s</span>
-    </div>
-    <div id="gameField">
-      <div class="game-banner" id="gameStartBanner">
-        <div>
-          <p>Reach <b>12 pts</b> in <b>20s</b> with <b>3 lives</b>!<br>Tap 🌸 (+2) &amp; 🤍 (+1) in the wind.<br>Avoid 🥀 (-2 pts, -1 life) &amp; ⚡ (-1 life).</p>
-          <button class="btn" id="beginGame">start hard mode</button>
-        </div>
-      </div>
-      <div class="game-banner" id="gameWinBanner" hidden>
-        <div>
-          <p>Incredible reflexes, <em style="color:var(--rose-deep);font-weight:600">Afra</em> 🌸<br>You beat hard mode!</p>
-          <button class="btn" id="toLetterBtn">read my letter →</button>
-        </div>
-      </div>
-      <div class="game-banner" id="gameLoseBanner" hidden>
-        <div>
-          <p id="loseReason">The wind swept them away—try again?</p>
-          <button class="btn" id="retryGame">try again</button>
-        </div>
-      </div>
-      <div class="basket" id="gameStatus">watch the breeze</div>
-    </div>
-    <div class="foot">
-      <span>missing 🌸 costs -1 pt</span>
-      <button type="button" class="btn ghost" id="skipGame" style="padding:3px 10px;font-size:12px">skip →</button>
-    </div>
-  </div>
-  <p class="small">fast drift · watch out for thorns &amp; sparks</p>
-</section>
-
 <!-- SCREEN 4: LETTER -->
 <section class="screen" id="s4" hidden>
   <div class="win">
@@ -1051,7 +992,7 @@ main{position:relative;z-index:1;width:100%;display:grid;place-items:center}
     </div>
     <div class="body">
       <p class="promise-kicker">‘til i found u · for my anan</p>
-      <h2 class="promise-title">“when I come back from <em>Dhaka</em>, I'll put a <em>ring</em> on your finger myself.”</h2>
+      <h2 class="promise-title">“one day, I'll put a <em>ring</em> on your finger myself.”</h2>
 
       <div class="ring-stage" id="ringStage" role="img" aria-label="Watercolor and fine-line ink illustration of a white kitty paw with pink toe beans beneath a cherry blossom tree, with a gleaming solitaire diamond ring descending onto its finger">
         <div class="ring-aura" aria-hidden="true"></div>
@@ -1294,7 +1235,7 @@ main{position:relative;z-index:1;width:100%;display:grid;place-items:center}
       </div>
 
       <p class="promise-sub">
-        Every mile between us is only temporary, <em style="color:var(--rose-deep)">my Anan</em>. Hold onto my heart until I return from Dhaka and slip this onto your hand myself.
+        Every mile between us is only temporary, <em style="color:var(--rose-deep)">my Anan</em>. Hold onto my heart until the day I slip this onto your hand myself.
       </p>
 
       <div class="rule">❀</div>
@@ -1305,7 +1246,7 @@ main{position:relative;z-index:1;width:100%;display:grid;place-items:center}
         <button type="button" class="btn" id="toCakeBtn">one more thing 🎂</button>
       </div>
     </div>
-    <div class="foot"><span>dhaka → forever with my anan</span><span>❀</span></div>
+    <div class="foot"><span>forever with my anan</span><span>❀</span></div>
   </div>
 </section>
 
@@ -1369,6 +1310,7 @@ main{position:relative;z-index:1;width:100%;display:grid;place-items:center}
       <p class="wish" id="wishLine" aria-live="polite">tap each flame to blow it out</p>
       <div class="promise-actions">
         <button type="button" class="btn ghost" id="blowAll">blow them all out 🌬</button>
+        <button type="button" class="btn ghost" id="toPlayBtn" hidden>party games 🎈</button>
         <button type="button" class="btn" id="toOpenBtn" hidden>open when… ✉</button>
       </div>
     </div>
@@ -1450,6 +1392,7 @@ main{position:relative;z-index:1;width:100%;display:grid;place-items:center}
       </div>
       <div class="promise-actions">
         <button type="button" class="btn ghost" id="backToOpenBtn">← reasons</button>
+        <button type="button" class="btn ghost" id="toPlayEndBtn">party games 🎈</button>
         <button type="button" class="btn" id="replayEndBtn">replay ↻</button>
       </div>
     </div>
@@ -1477,6 +1420,125 @@ main{position:relative;z-index:1;width:100%;display:grid;place-items:center}
       </div>
     </div>
     <div class="foot"><span>‘til i found u</span><span>❀</span></div>
+  </div>
+</section>
+
+<!-- SCREEN 9: PARTY GAMES HUB -->
+<section class="screen" id="sPlay" hidden>
+  <div class="win">
+    <div class="bar">
+      <div class="dots"><i></i><i></i><i class="bloom"></i></div>
+      <b>party games · for afra</b>
+    </div>
+    <div class="body">
+      <p class="promise-kicker">three little games, no timers, no way to lose</p>
+      <div class="tiles">
+        <button type="button" class="tile" id="tileMatch">
+          <svg viewBox="0 0 62 62" fill="none" aria-hidden="true">
+            <rect x="6" y="14" width="26" height="34" rx="5" transform="rotate(-10 19 31)" fill="#f2c6b6" stroke="#2f221d" stroke-width="1.6"/>
+            <rect x="10" y="18" width="18" height="26" rx="3" transform="rotate(-10 19 31)" stroke="#2f221d" stroke-opacity=".35" stroke-dasharray="2 2"/>
+            <rect x="29" y="12" width="26" height="34" rx="5" transform="rotate(8 42 29)" fill="#fffcf8" stroke="#2f221d" stroke-width="1.6"/>
+            <g transform="translate(42 29) scale(1.1)">
+              <circle cx="0" cy="-6" r="4.8" fill="#eea0b0" stroke="#2f221d" stroke-width="1.2"/>
+              <circle cx="5.7" cy="-1.9" r="4.8" fill="#e38b9d" stroke="#2f221d" stroke-width="1.2"/>
+              <circle cx="3.5" cy="4.9" r="4.8" fill="#f3b2bf" stroke="#2f221d" stroke-width="1.2"/>
+              <circle cx="-3.5" cy="4.9" r="4.8" fill="#e792a3" stroke="#2f221d" stroke-width="1.2"/>
+              <circle cx="-5.7" cy="-1.9" r="4.8" fill="#eea0b0" stroke="#2f221d" stroke-width="1.2"/>
+              <circle cx="0" cy="0" r="2.2" fill="#4f2c33"/>
+            </g>
+          </svg>
+          <span><b>match our little things</b><small>flip the cards and find every pair</small></span>
+          <em class="stamp">done ✓</em>
+        </button>
+        <button type="button" class="tile" id="tileScratch">
+          <svg viewBox="0 0 62 62" fill="none" aria-hidden="true">
+            <rect x="5" y="16" width="52" height="30" rx="6" fill="#fffcf8" stroke="#2f221d" stroke-width="1.6"/>
+            <rect x="11" y="22" width="28" height="18" rx="3" fill="#e9ad98" stroke="#2f221d" stroke-width="1.2"/>
+            <path d="M15 36l5-8M22 37l6-10M30 37l6-9" stroke="#fff6e0" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M47 23l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z" fill="#d99f4c" stroke="#2f221d" stroke-width=".9" stroke-linejoin="round"/>
+          </svg>
+          <span><b>love coupons</b><small>scratch the gold to see what’s inside</small></span>
+          <em class="stamp">done ✓</em>
+        </button>
+        <button type="button" class="tile" id="tilePop">
+          <svg viewBox="0 0 62 62" fill="none" aria-hidden="true">
+            <path d="M31 44C9 30 9 12 20 8C26 6 30 9 31 14C32 9 36 6 42 8C53 12 53 30 31 44Z" fill="#eea0b0" stroke="#2f221d" stroke-width="1.7" stroke-linejoin="round"/>
+            <ellipse cx="21" cy="19" rx="4" ry="2.6" transform="rotate(-38 21 19)" fill="#fff" opacity=".75"/>
+            <path d="M31 44c-4 4 4 7 0 10s-3 4-1 6" stroke="#2f221d" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>
+          <span><b>pop the hearts</b><small>14 hearts for the 14th</small></span>
+          <em class="stamp">done ✓</em>
+        </button>
+      </div>
+      <div class="rule">❀</div>
+      <div class="promise-actions">
+        <button type="button" class="btn ghost" id="playBack">← back</button>
+        <button type="button" class="btn" id="playNext" hidden>open when… ✉</button>
+      </div>
+    </div>
+    <div class="foot"><span>play as long as you like</span><span>🎈</span></div>
+  </div>
+</section>
+
+<!-- GAME 1: MATCH OUR LITTLE THINGS -->
+<section class="screen" id="sMatch" hidden>
+  <div class="win">
+    <div class="bar">
+      <div class="dots"><i></i><i></i><i class="bloom"></i></div>
+      <b>match our little things</b>
+    </div>
+    <div class="body">
+      <p class="promise-kicker" id="mmInfo">find all 6 pairs</p>
+      <div class="mm-grid" id="mmGrid"></div>
+      <p class="wish tall" id="mmNote" aria-live="polite">tap a card to flip it</p>
+      <div class="promise-actions">
+        <button type="button" class="btn ghost" id="mmBack">← games</button>
+        <button type="button" class="btn" id="mmAgain">shuffle ↻</button>
+      </div>
+    </div>
+    <div class="foot"><span>no timer, no rush</span><span>❀</span></div>
+  </div>
+</section>
+
+<!-- GAME 2: LOVE COUPONS -->
+<section class="screen" id="sScratch" hidden>
+  <div class="win">
+    <div class="bar">
+      <div class="dots"><i></i><i></i><i class="bloom"></i></div>
+      <b>love coupons · scratch to reveal</b>
+    </div>
+    <div class="body">
+      <p class="promise-kicker" id="scKick">100 coupons, valid forever</p>
+      <div class="tickets" id="tickets"></div>
+      <p class="wish tall" id="scNote" aria-live="polite">scratch the gold with your finger</p>
+      <details class="book"><summary id="scBookSum">my coupon book (0)</summary><ol id="scList"></ol></details>
+      <div class="promise-actions">
+        <button type="button" class="btn ghost" id="scBack">← games</button>
+        <button type="button" class="btn" id="scAgain">scratch again ↻</button>
+      </div>
+    </div>
+    <div class="foot"><span>redeemable any time</span><span>🎟</span></div>
+  </div>
+</section>
+
+<!-- GAME 3: POP THE HEARTS -->
+<section class="screen" id="sPop" hidden>
+  <div class="win">
+    <div class="bar">
+      <div class="dots"><i></i><i></i><i class="bloom"></i></div>
+      <b>pop the hearts</b>
+    </div>
+    <div class="body">
+      <p class="promise-kicker" id="hpCount">popped 0 of 14</p>
+      <div class="hp-arena" id="hpArena"></div>
+      <div class="bars" id="hpBars"></div>
+      <p class="wish tall" id="hpNote" aria-live="polite">tap the hearts as they float up</p>
+      <div class="promise-actions">
+        <button type="button" class="btn ghost" id="hpBack">← games</button>
+        <button type="button" class="btn" id="hpAgain">play again ↻</button>
+      </div>
+    </div>
+    <div class="foot"><span>14 dec</span><span>🎈</span></div>
   </div>
 </section>
 
@@ -1633,187 +1695,13 @@ function mem(k){
   $('#mt').textContent=M[k].title;
   $('#artInner').innerHTML='<span>'+(ART[k]||M[k].icon)+'</span>'+M[k].line;
   $('#cap').textContent=M[k].cap;
-  $('#next').textContent=k<M.length-1?'next chapter →':'play hard mode →';
-  $('#hint').textContent=k<M.length-1?'‘til i found u':'hard mini-game before the letter';
+  $('#next').textContent=k<M.length-1?'next chapter →':'read my letter →';
+  $('#hint').textContent=k<M.length-1?'‘til i found u':'straight from my heart';
 }
 $('#next').addEventListener('click',()=>{
   if(i<M.length-1){mem(++i)}
-  else{resetGameUI();show('sGame')}
+  else{show('s4')}
 });
-
-/* 3.5 · Blossom Catch (HARD MODE) */
-const GOAL=12, START_TIME=20, START_LIVES=3;
-let score=0,lives=START_LIVES,timeLeft=START_TIME;
-let gameRaf=0,spawnTimer=0,clockTimer=0,lastFrame=0,drops=[],gameActive=false;
-const field=$('#gameField'),scoreEl=$('#score'),livesEl=$('#lives'),timerEl=$('#timer'),statusEl=$('#gameStatus');
-
-function renderLives(){
-  livesEl.textContent='♥'.repeat(Math.max(0,lives))+'♡'.repeat(Math.max(0,START_LIVES-lives));
-}
-function triggerShake(){
-  field.classList.remove('shake');
-  void field.offsetWidth;
-  field.classList.add('shake');
-}
-function clearDrops(){
-  drops.forEach(d=>d.el.remove());
-  drops=[];
-}
-function stopGame(){
-  gameActive=false;
-  cancelAnimationFrame(gameRaf);
-  clearInterval(spawnTimer);
-  clearInterval(clockTimer);
-}
-function loseGame(reason){
-  stopGame();
-  clearDrops();
-  $('#loseReason').textContent=reason;
-  $('#gameWinBanner').hidden=true;
-  $('#gameLoseBanner').hidden=false;
-  statusEl.textContent='out of luck';
-}
-function winGame(){
-  stopGame();
-  clearDrops();
-  $('#gameLoseBanner').hidden=true;
-  $('#gameWinBanner').hidden=false;
-  statusEl.textContent='letter unlocked!';
-}
-function resetGameUI(){
-  stopGame();
-  clearDrops();
-  score=0;
-  lives=START_LIVES;
-  timeLeft=START_TIME;
-  scoreEl.textContent='0';
-  timerEl.textContent=String(START_TIME);
-  renderLives();
-  statusEl.textContent='watch the breeze';
-  $('#gameStartBanner').hidden=false;
-  $('#gameWinBanner').hidden=true;
-  $('#gameLoseBanner').hidden=true;
-}
-function spawnDrop(){
-  if(!gameActive)return;
-  const r=Math.random();
-  let type='white',emoji='🤍',pts=1,dmg=0;
-  if(r<0.32){type='pink';emoji='🌸';pts=2;}
-  else if(r<0.52){type='white';emoji='🤍';pts=1;}
-  else if(r<0.78){type='thorn';emoji='🥀';pts=-2;dmg=1;}
-  else{type='spark';emoji='⚡';pts=-1;dmg=1;}
-
-  const el=document.createElement('button');
-  el.type='button';
-  el.className='drop';
-  el.textContent=emoji;
-  el.setAttribute('aria-label',type);
-
-  const x=24+Math.random()*(field.clientWidth-48);
-  el.style.left=x+'px';
-  el.style.top='-34px';
-
-  const speed=118+Math.random()*78;
-  const swayAmp=18+Math.random()*26;
-  const swayFreq=0.004+Math.random()*0.003;
-  const phase=Math.random()*Math.PI*2;
-  const ttl=1750+Math.random()*550;
-
-  const item={
-    el,
-    baseX:x,
-    x,
-    y:-34,
-    speed,
-    swayAmp,
-    swayFreq,
-    phase,
-    born:performance.now(),
-    ttl,
-    pts,
-    dmg,
-    type
-  };
-
-  el.addEventListener('pointerdown',ev=>{
-    ev.stopPropagation();
-    if(!gameActive)return;
-    el.remove();
-    drops=drops.filter(d=>d!==item);
-
-    if(item.dmg>0){
-      lives=Math.max(0,lives-item.dmg);
-      score=Math.max(0,score+item.pts);
-      scoreEl.textContent=String(score);
-      renderLives();
-      triggerShake();
-      statusEl.textContent=item.type==='thorn'?'thorn hit! -1 ♥':'spark! -1 ♥';
-      if(lives<=0){
-        loseGame('A thorn or spark got you—try again?');
-      }
-      return;
-    }
-
-    score=Math.max(0,score+item.pts);
-    scoreEl.textContent=String(score);
-    statusEl.textContent='+'+item.pts+' '+emoji;
-    if(score>=GOAL){
-      winGame();
-    }
-  });
-
-  field.appendChild(el);
-  drops.push(item);
-}
-function tickGame(now){
-  if(!gameActive)return;
-  const dt=Math.min((now-lastFrame)/1000,0.05);
-  lastFrame=now;
-  const maxY=field.clientHeight+28;
-
-  drops=drops.filter(d=>{
-    d.y+=d.speed*dt;
-    d.x=Math.max(16,Math.min(field.clientWidth-16,d.baseX+Math.sin(now*d.swayFreq+d.phase)*d.swayAmp));
-    d.el.style.top=d.y+'px';
-    d.el.style.left=d.x+'px';
-
-    const expired=(now-d.born)>d.ttl || d.y>maxY;
-    if(expired){
-      if(d.type==='pink' && gameActive){
-        score=Math.max(0,score-1);
-        scoreEl.textContent=String(score);
-        statusEl.textContent='missed 🌸 (-1)';
-      }
-      d.el.remove();
-      return false;
-    }
-    return true;
-  });
-
-  gameRaf=requestAnimationFrame(tickGame);
-}
-function startHardGame(){
-  resetGameUI();
-  $('#gameStartBanner').hidden=true;
-  gameActive=true;
-  lastFrame=performance.now();
-  spawnDrop();
-  spawnTimer=setInterval(spawnDrop,490);
-  clockTimer=setInterval(()=>{
-    if(!gameActive)return;
-    timeLeft--;
-    timerEl.textContent=String(Math.max(0,timeLeft));
-    if(timeLeft<=0){
-      if(score>=GOAL)winGame();
-      else loseGame('Time ran out before 12 pts—try again?');
-    }
-  },1000);
-  gameRaf=requestAnimationFrame(tickGame);
-}
-$('#beginGame').addEventListener('click',startHardGame);
-$('#retryGame').addEventListener('click',startHardGame);
-$('#toLetterBtn').addEventListener('click',()=>{stopGame();show('s4')});
-$('#skipGame').addEventListener('click',()=>{stopGame();clearDrops();show('s4')});
 
 /* 5 · Ring Promise Animation for My Anan */
 const ringStage=$('#ringStage');
@@ -1855,7 +1743,7 @@ function blow(c){
   const left=candles.filter(x=>!x.classList.contains('out')).length;
   if(left){wishLine.textContent=left+(left>1?' flames left':' flame left');return}
   wishLine.textContent='wish made 🌸 keep it a secret';
-  $('#blowAll').hidden=true;$('#toOpenBtn').hidden=false;
+  $('#blowAll').hidden=true;$('#toOpenBtn').hidden=false;$('#toPlayBtn').hidden=false;
   const r=$('#cakeStage').getBoundingClientRect();
   burst(r.left+r.width/2,r.top+r.height/2);
 }
@@ -1867,7 +1755,7 @@ $('#blowAll').addEventListener('click',()=>candles.forEach((c,k)=>setTimeout(()=
 $('#toCakeBtn').addEventListener('click',()=>{
   candles.forEach(c=>c.classList.remove('out'));
   wishLine.textContent='tap each flame to blow it out';
-  $('#blowAll').hidden=false;$('#toOpenBtn').hidden=true;
+  $('#blowAll').hidden=false;$('#toOpenBtn').hidden=true;$('#toPlayBtn').hidden=true;
   show('sCake');playChorus(false);
 });
 $('#toOpenBtn').addEventListener('click',()=>show('sOpen'));
@@ -1931,6 +1819,8 @@ const WHY=[
   'You’re so strong, Anan. Even when you can’t see it, I do.',
   'I miss you every single day, and it still makes me happy that I have someone to miss.',
   'I’m going to work hard for us, and I want you with me through all of it.',
+  'I don’t only want the big days with you, Anan. I want every ordinary Tuesday for the rest of my life.',
+  'Someday I’m going to surprise you with something you never asked for, just to watch your face light up.',
   'I can’t wait for the day I put that ring on your finger. Until then, I’m yours.'
 ];
 let wi=0;const whyBars=$('#whyBars'),whyBtn=$('#whyNext');
@@ -1979,6 +1869,329 @@ $('.blossom-wrap').addEventListener('click',()=>{
   document.body.appendChild(t);setTimeout(()=>t.remove(),2600);
   burst(innerWidth/2,innerHeight/3);
 });
+
+/* Party games · a hub and three easy games (no timers, no losing) */
+const say=m=>{document.querySelectorAll('.toast').forEach(x=>x.remove());const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2400)};
+function puff(x,y,cnt=9,sp=70){
+  if(reduce)return;
+  for(let k=0;k<cnt;k++){
+    const p=document.createElement('span'),a=Math.random()*6.283,d=sp*.5+Math.random()*sp;
+    p.className='pop'+(k%3?'':' w');
+    p.style.left=x+'px';p.style.top=y+'px';
+    p.style.setProperty('--dx',Math.cos(a)*d+'px');
+    p.style.setProperty('--dy',(Math.sin(a)*d-20)+'px');
+    p.style.setProperty('--r',(Math.random()*540-270)+'deg');
+    document.body.appendChild(p);
+    setTimeout(()=>p.remove(),1700);
+  }
+}
+const shuffle=arr=>{for(let k=arr.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[arr[k],arr[j]]=[arr[j],arr[k]]}return arr};
+
+let pgFrom='sCake';const pgDone={};
+function pgRefresh(){[['match','#tileMatch'],['scratch','#tileScratch'],['pop','#tilePop']].forEach(([k,s])=>$(s).classList.toggle('done',!!pgDone[k]))}
+function openHub(from){pgFrom=from;$('#playNext').hidden=from!=='sCake';pgRefresh();show('sPlay');playChorus(false)}
+$('#toPlayBtn').addEventListener('click',()=>openHub('sCake'));
+$('#toPlayEndBtn').addEventListener('click',()=>openHub('sEnd'));
+$('#playBack').addEventListener('click',()=>show(pgFrom));
+$('#playNext').addEventListener('click',()=>show('sOpen'));
+['mmBack','scBack','hpBack'].forEach(id=>$('#'+id).addEventListener('click',()=>{hpPause();pgRefresh();show('sPlay')}));
+$('#tileMatch').addEventListener('click',()=>{if(!mmReady)mmDeal();show('sMatch')});
+$('#tileScratch').addEventListener('click',()=>{show('sScratch');if(!scReady)scBuild()});
+$('#tilePop').addEventListener('click',()=>{show('sPop');hpOpen()});
+
+/* Game 1 · match our little things */
+const MMI=[
+  ['blossom','the one pink blossom among the white ones — you','<svg viewBox="-24 -24 48 48" aria-hidden="true">'+bl(0,0,'#eea0b0',1.9)+'</svg>'],
+  ['ring','someday soon 💍','<svg viewBox="0 0 60 60" fill="none" aria-hidden="true"><circle cx="30" cy="39" r="15.5" stroke="#2f221d" stroke-width="1"/><circle cx="30" cy="39" r="12" stroke="#2f221d" stroke-width="1"/><circle cx="30" cy="39" r="13.75" stroke="#e9bd5f" stroke-width="3.4"/><path d="M22 14H38L30 24Z" fill="#cbe3f7" stroke="#2f221d" stroke-width="1.2" stroke-linejoin="round"/><path d="M22 14H38L35 6H25Z" fill="#f4faff" stroke="#2f221d" stroke-width="1.2" stroke-linejoin="round"/><path d="M25 6L30 14L35 6" stroke="#2f221d" stroke-width=".7" opacity=".5"/></svg>'],
+  ['cake','happy birthday, Afra 🎂','<svg viewBox="0 0 60 60" fill="none" aria-hidden="true"><ellipse cx="30" cy="52" rx="22" ry="4" fill="#fffaf4" stroke="#2f221d" stroke-width="1.3"/><rect x="10" y="36" width="40" height="15" rx="4" fill="#f6d9d2" stroke="#2f221d" stroke-width="1.4"/><rect x="17" y="25" width="26" height="12" rx="3.5" fill="#fffaf4" stroke="#2f221d" stroke-width="1.4"/><path d="M17 30q4 5 8 0q4 5 8 0q4 5 8 0" stroke="#d47286" stroke-width="1.5"/><rect x="28.2" y="14" width="3.6" height="11" fill="#fffaf4" stroke="#2f221d" stroke-width="1.1"/><path d="M30 4C33.5 8 33.5 11.5 30 13.5C26.5 11.5 26.5 8 30 4Z" fill="#d99f4c" stroke="#2f221d" stroke-width=".9"/></svg>'],
+  ['heart','mine, always 🤍','<svg viewBox="6 6 108 96" aria-hidden="true"><path d="M60 98C14 64 12 22 38 14C50 10 58 16 60 26C62 16 70 10 82 14C108 22 106 64 60 98Z" fill="#f2b2bf" stroke="#2f221d" stroke-width="3.4" stroke-linejoin="round"/><ellipse cx="38" cy="34" rx="8" ry="5" transform="rotate(-38 38 34)" fill="#fff" opacity=".7"/></svg>'],
+  ['spark','you make everything shine ✨','<svg viewBox="0 0 60 60" fill="none" aria-hidden="true"><path d="M30 6L35 25L54 30L35 35L30 54L25 35L6 30L25 25Z" fill="#fff6d8" stroke="#2f221d" stroke-width="1.6" stroke-linejoin="round"/><path d="M49 7l1.4 4.2 4.2 1.4-4.2 1.4L49 18.2l-1.4-4.2-4.2-1.4 4.2-1.4z" fill="#d99f4c" stroke="#2f221d" stroke-width=".9" stroke-linejoin="round"/></svg>'],
+  ['paw','pawsitively yours 🐾','<svg viewBox="0 0 60 60" fill="none" aria-hidden="true"><path d="M30 29c-8.5 0-14 7.5-12.5 14c1 4.5 5.5 6.5 9 5.4c2-.6 4-.6 6 0c3.5 1.1 8-.9 9-5.4C44 36.5 38.5 29 30 29Z" fill="#f7c2cb" stroke="#2f221d" stroke-width="1.5" stroke-linejoin="round"/><ellipse cx="13.5" cy="27" rx="4.3" ry="5.6" transform="rotate(-22 13.5 27)" fill="#f7c2cb" stroke="#2f221d" stroke-width="1.4"/><ellipse cx="23.5" cy="15.5" rx="4.5" ry="5.9" transform="rotate(-8 23.5 15.5)" fill="#f7c2cb" stroke="#2f221d" stroke-width="1.4"/><ellipse cx="36.5" cy="15.5" rx="4.5" ry="5.9" transform="rotate(8 36.5 15.5)" fill="#f7c2cb" stroke="#2f221d" stroke-width="1.4"/><ellipse cx="46.5" cy="27" rx="4.3" ry="5.6" transform="rotate(22 46.5 27)" fill="#f7c2cb" stroke="#2f221d" stroke-width="1.4"/></svg>']
+];
+let mmReady=false,mmFirst=null,mmLock=false,mmPairs=0,mmMoves=0;
+function mmUpdate(note){
+  $('#mmInfo').textContent='pairs found: '+mmPairs+' of '+MMI.length+' · moves: '+mmMoves;
+  $('#mmNote').textContent=note;
+}
+function mmDeal(){
+  mmReady=true;mmFirst=null;mmLock=false;mmPairs=0;mmMoves=0;
+  const g=$('#mmGrid');g.innerHTML='';
+  shuffle(MMI.concat(MMI)).forEach(c=>{
+    const b=document.createElement('button');
+    b.type='button';b.className='mm-card';b.dataset.k=c[0];
+    b.setAttribute('aria-label','card, face down');
+    b.innerHTML='<span class="mm-in"><span class="mm-face mm-top"><svg viewBox="-24 -24 48 48" aria-hidden="true">'+bl(0,0,'#fffcf8',1.5)+'</svg></span><span class="mm-face mm-pic">'+c[2]+'</span></span>';
+    b.addEventListener('click',()=>mmFlip(b,c));
+    g.appendChild(b);
+  });
+  mmUpdate('tap a card to flip it');
+}
+function mmFlip(b,c){
+  if(mmLock||b.classList.contains('flip'))return;
+  b.classList.add('flip');b.setAttribute('aria-label',c[0]);
+  if(!mmFirst){mmFirst=b;return}
+  mmMoves++;
+  const a=mmFirst;mmFirst=null;
+  if(a.dataset.k===b.dataset.k){
+    a.classList.add('done');b.classList.add('done');mmPairs++;
+    mmUpdate(c[1]);
+    const r=b.getBoundingClientRect();puff(r.left+r.width/2,r.top+r.height/2,8,56);
+    if(mmPairs===MMI.length){
+      pgDone.match=true;
+      $('#mmNote').textContent='all six — a perfect match, just like us 🌸';
+      const g=$('#mmGrid').getBoundingClientRect();burst(g.left+g.width/2,g.top+g.height/2);
+    }
+  }else{
+    mmLock=true;mmUpdate('so close — try again');
+    setTimeout(()=>{[a,b].forEach(x=>{x.classList.remove('flip');x.setAttribute('aria-label','card, face down')});mmLock=false},reduce?500:850);
+  }
+}
+$('#mmAgain').addEventListener('click',mmDeal);
+
+/* Game 2 · love coupons */
+const COUPONS=`
+🤗|one forever hug|cash it in the day we meet, no time limit
+📞|one long call, all about you|I’ll listen to every little detail of your day
+🎁|one surprise from me|I’m not telling what it is. You’ll see.
+🎙️|a voice note, just for you|a good morning or a goodnight, your pick
+😴|one goodnight call|I’ll stay on until you fall asleep
+☀️|a good-morning message|first thing, before anything else
+🍫|your favourite chocolate|delivered by me, whenever you want it
+🎶|a song picked for you|and I’ll tell you why I chose it
+💌|one handwritten letter|just ink, paper and me
+🤝|hold my hand forever|valid on every walk we ever take
+👑|queen for a day|you decide everything, I just say yes
+🍜|a dinner date|my treat, your pick of the place
+🎬|movie night|you choose the movie, I won’t complain once
+🌙|a late-night talk|about anything, for as long as you want
+💆|one shoulder massage|no limit on how long
+🍳|breakfast made by me|I promise to try my very best
+🌧️|a rainy-day walk|one umbrella, two of us
+🍦|ice cream, any flavour|and I’ll even share mine
+🛍️|a shopping trip|I’ll carry the bags and say everything looks amazing
+📸|a photo day|I’ll take as many pictures of you as you like
+🙈|one free “I was wrong”|said without arguing, just once, just for you
+🧸|a cuddle session|blanket, tea, you and me
+🌹|a flower for you|one, chosen carefully
+📖|a bedtime story|read in my voice
+🎂|an extra birthday wish|I’ll make one for you every year
+✨|one compliment you must accept|no arguing, no deflecting
+🕯️|a candlelit dinner|at home or out, your choice
+☕|chai together|just the two of us, no rush
+🤫|one secret shared|something I’ve never told anyone
+🗺️|a trip anywhere|you point at the map
+💍|a promise renewed|“one day, I’ll put that ring on your finger myself”
+🕺|one silly dance|I’ll embarrass myself for you
+🎤|I’ll sing for you|badly, but with my whole heart
+🛋️|a lazy day together|no plans, no rush, no alarms
+🍕|pizza night|your toppings win
+📵|one hour phone-free|just us, full attention
+🌅|a sunrise together|I’ll even wake up for it
+🌃|a night drive|windows down, your playlist
+🥺|one “I miss you” on demand|and I’ll mean it every single time
+💬|a long text|a whole paragraph of why I love you
+🧣|my jacket in winter|it’s yours, always
+🍰|dessert first|no rules tonight
+🎮|a game together|I’ll let you win. Maybe.
+🪞|a reminder of how beautiful you are|as many times as it takes
+🌟|one wish granted|within my power, and I’ll stretch my power
+😌|one “everything will be okay”|and I’ll stay until it is
+🧠|a worry solved together|bring it to me, we’ll beat it
+📝|a list of things I love about you|a new one every time you ask
+🎧|a playlist made for us|every song with a reason
+🌼|a picnic|blanket, food, sunshine
+🏡|a dream-home planning night|we pick the colours together
+🌸|a blossom walk|I’ll hold your hand under the pink trees
+🍓|fresh fruit, cut by me|and fed to you if you insist
+🥣|soup when you’re sick|I’ll look after you
+🩹|one “I’ve got you”|for when the day is too heavy
+💤|a nap beside you|and no one wakes us
+📚|read a book together|you read a page, I read a page
+🧩|a puzzle night|we finish it, even if it takes forever
+🎨|draw each other|terrible art guaranteed
+🪁|a day at the park|swings count
+🚲|a bike ride|slowly, so we can talk
+🌊|a day by the sea|toes in the water, hand in mine
+⛰️|a hill view together|the long way up is worth it
+🏞️|a lakeside evening|just us and the quiet
+🌌|stargazing|I’ll find you the brightest one
+🔥|a bonfire night|marshmallows and secrets
+🫶|one heart made with my hands|for every time you’re far away
+🧁|a cupcake with your name|baked, or at least bought
+🍲|your favourite dish|cooked by me, judged by you
+🥘|dinner you don’t have to plan|I’ll handle everything
+🍵|tea made just right|exactly how you like it
+🍩|a donut run|any hour you crave one
+🥤|a drink of your choice|and I’ll steal one sip
+🍉|summer fruit together|messy hands included
+🌮|a snack adventure|we try something new
+🎡|a fair evening|every ride you pick
+🎳|a fun night out|I’ll cheer louder than the pins
+🎭|a show together|you pick the seats
+🛒|grocery shopping together|even this is a date with you
+🧺|a laundry-day team-up|dull, but better with you
+🪴|plant something together|and watch it grow with us
+🎈|balloons for no reason|just because it’s you
+🧿|a little good-luck gift|something small, kept close
+🪄|one magic moment|I’ll try to make you gasp
+😍|“you look beautiful” on repeat|valid every day, every outfit
+🥰|one long look|no words, just you
+🫂|a hug that lasts a full minute|no one lets go first
+🤍|one “I love you” in my best voice|recorded, so you can replay it
+💞|an apology accepted before you say it|I’d forgive you anything, Anan
+🙌|a celebration for your win|small or big, we celebrate
+🍀|a lucky charm for exam or work days|my wishes go with you
+💪|a pep talk|I believe in you more than you do
+🌤️|a bad day turned around|bring it, I’ll fix it
+🤗|a hug after a rough day|the tight kind
+😂|one joke only I can tell|you’re allowed to laugh the hardest
+🤭|a secret nickname|only for you
+🫰|a finger-heart from me|sent from wherever I am
+🎵|a lullaby|hummed off-key
+📱|a video call, whenever you ask|I’ll drop everything
+⏳|a lifetime|of coupons, with more to come
+`.trim().split('\n').map(l=>l.split('|'));
+let scReady=false,scCleared=0,scShown=0;
+let scGot=new Set();
+try{scGot=new Set(JSON.parse(localStorage.getItem('afraCoupons')||'[]').filter(n=>Number.isInteger(n)&&n>=0&&n<COUPONS.length))}catch(_){}
+const scSave=()=>{try{localStorage.setItem('afraCoupons',JSON.stringify([...scGot]))}catch(_){}};
+const scEsc=t=>t.replace(/[&<>]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[m]));
+function scPaint(cv){
+  const dpr=Math.min(window.devicePixelRatio||1,2),w=cv.clientWidth,h=cv.clientHeight;
+  cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);
+  const x=cv.getContext('2d');x.scale(dpr,dpr);
+  const g=x.createLinearGradient(0,0,w,h);
+  g.addColorStop(0,'#f4d3c4');g.addColorStop(.35,'#e8aa95');g.addColorStop(.62,'#f7ddd0');g.addColorStop(1,'#e2a08c');
+  x.fillStyle=g;x.fillRect(0,0,w,h);
+  for(let k=0;k<320;k++){x.fillStyle=Math.random()<.5?'rgba(255,255,255,.4)':'rgba(120,70,60,.14)';x.fillRect(Math.random()*w,Math.random()*h,1.6,1.6)}
+  x.strokeStyle='rgba(74,55,48,.35)';x.setLineDash([4,4]);x.lineWidth=1;x.strokeRect(5.5,5.5,w-11,h-11);x.setLineDash([]);
+  x.fillStyle='#4a3730';x.textAlign='center';x.textBaseline='middle';
+  x.font='700 27px Caveat, cursive';x.fillText('✦ scratch here ✦',w/2,h/2+2);
+}
+function scArm(t,cv){
+  const x=cv.getContext('2d');let down=false,lx=0,ly=0;
+  const pt=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+  const line=(a,b,c,d)=>{x.globalCompositeOperation='destination-out';x.strokeStyle='#000';x.lineCap='round';x.lineJoin='round';x.lineWidth=34;x.beginPath();x.moveTo(a,b);x.lineTo(c,d);x.stroke()};
+  cv.addEventListener('pointerdown',e=>{
+    down=true;
+    try{cv.setPointerCapture(e.pointerId)}catch(_){}
+    const p0=pt(e);lx=p0[0];ly=p0[1];
+    line(lx,ly,lx+.1,ly+.1);e.preventDefault();
+  });
+  cv.addEventListener('pointermove',e=>{
+    if(!down)return;
+    const p1=pt(e);line(lx,ly,p1[0],p1[1]);lx=p1[0];ly=p1[1];
+  });
+  const up=()=>{if(!down)return;down=false;scCheck(t,cv)};
+  cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+  cv.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();scReveal(t)}});
+}
+function scCheck(t,cv){
+  if(t.classList.contains('clear'))return;
+  const d=cv.getContext('2d').getImageData(0,0,cv.width,cv.height).data;
+  let tot=0,gone=0;
+  for(let p=3;p<d.length;p+=96){tot++;if(d[p]<40)gone++}
+  if(gone/tot>.5)scReveal(t);
+}
+function scStatus(){
+  $('#scKick').textContent='coupons collected: '+scGot.size+' of '+COUPONS.length;
+  const list=$('#scList');list.innerHTML='';
+  [...scGot].sort((p,q)=>p-q).forEach(i=>{const li=document.createElement('li');li.textContent=COUPONS[i][0]+' '+COUPONS[i][1];list.appendChild(li)});
+  $('#scBookSum').textContent='my coupon book ('+scGot.size+')';
+  $('#scAgain').textContent=scGot.size>=COUPONS.length?'start the book again ↻':'draw 3 more ↻';
+}
+function scReveal(t){
+  if(t.classList.contains('clear'))return;
+  t.classList.add('clear');scCleared++;scGot.add(+t.dataset.i);scSave();scStatus();
+  const r=t.getBoundingClientRect(),left=scShown-scCleared;
+  puff(r.left+r.width/2,r.top+r.height/2,12,80);
+  if(left>0){$('#scNote').textContent=left+' left to scratch';return}
+  pgDone.scratch=true;
+  $('#scNote').textContent=scGot.size>=COUPONS.length?'every single coupon is yours, my Anan 🎟':'these are yours now, my Anan 🎟 draw 3 more!';
+  burst(r.left+r.width/2,r.top+r.height/2);
+}
+function scBuild(){
+  if(scGot.size>=COUPONS.length&&scReady){scGot=new Set();scSave()}
+  scReady=true;scCleared=0;
+  const pool=[];COUPONS.forEach((_,i)=>{if(!scGot.has(i))pool.push(i)});
+  const pick=shuffle(pool).slice(0,3);scShown=pick.length;
+  const box=$('#tickets');box.innerHTML='';
+  pick.forEach((idx,k)=>{
+    const c=COUPONS[idx],t=document.createElement('div');t.className='ticket';t.dataset.i=idx;
+    t.innerHTML='<div class="tk-body"><div class="tk-ico" aria-hidden="true">'+c[0]+'</div><div><div class="tk-t">'+scEsc(c[1])+'</div><div class="tk-s">'+scEsc(c[2])+'</div></div></div><canvas class="tk-cv" tabindex="0" role="button" aria-label="scratch card '+(k+1)+', press Enter to reveal"></canvas>';
+    box.appendChild(t);
+    const cv=t.querySelector('canvas');scPaint(cv);scArm(t,cv);
+  });
+  scStatus();
+  $('#scNote').textContent='scratch the gold with your finger';
+}
+$('#scAgain').addEventListener('click',scBuild);
+
+/* Game 3 · pop the hearts */
+const HW=['forever','my Anan','always','yours','home','my wife','my person','us','love','safe','only you','my heart','my everything','Afra 🌸'];
+const HF=['#eea0b0','#e38b9d','#f3b2bf','#fffaf6','#e792a3'];
+const hpSvg=f=>'<svg viewBox="6 6 108 96" aria-hidden="true"><path d="M60 98C14 64 12 22 38 14C50 10 58 16 60 26C62 16 70 10 82 14C108 22 106 64 60 98Z" fill="'+f+'" stroke="#2f221d" stroke-width="3.6" stroke-linejoin="round"/><ellipse cx="38" cy="34" rx="8" ry="5" transform="rotate(-38 38 34)" fill="#fff" opacity=".7"/></svg>';
+let hpT=0,hpN=0,hpWin=false;
+const hpBars=$('#hpBars');HW.forEach(()=>hpBars.appendChild(document.createElement('i')));
+function hpPaint(){
+  hpBars.querySelectorAll('i').forEach((b,k)=>b.classList.toggle('on',k<hpN));
+  $('#hpCount').textContent=hpWin?'all '+HW.length+' popped':'popped '+hpN+' of '+HW.length;
+}
+function hpPause(){clearInterval(hpT);hpT=0}
+function hpReset(){
+  hpWin=false;hpN=0;hpPause();
+  $('#hpArena').querySelectorAll('.hp,.hp-word').forEach(x=>x.remove());
+  $('#hpNote').textContent='tap the hearts as they float up';
+  hpPaint();
+}
+function hpSpawn(){
+  const ar=$('#hpArena');
+  if(hpWin||$('#sPop').hidden||ar.querySelectorAll('.hp').length>=(reduce?5:7))return;
+  const b=document.createElement('button');
+  b.type='button';b.className='hp';b.setAttribute('aria-label','heart, tap to pop');
+  b.style.left=(6+Math.random()*(ar.clientWidth-64))+'px';
+  b.style.setProperty('--dur',(7.5+Math.random()*3)+'s');
+  b.style.setProperty('--h',(ar.clientHeight+90)+'px');
+  b.style.setProperty('--sw',(2+Math.random()*1.6)+'s');
+  if(reduce)b.style.bottom=(12+Math.random()*(ar.clientHeight-76))+'px';
+  b.innerHTML='<i>'+hpSvg(HF[Math.floor(Math.random()*HF.length)])+'</i>';
+  b.addEventListener('animationend',e=>{if(e.target===b)b.remove()});
+  b.addEventListener('pointerdown',e=>{e.preventDefault();hpPop(b)});
+  b.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();hpPop(b)}});
+  ar.appendChild(b);
+}
+function hpPop(b){
+  if(!b.isConnected||hpWin)return;
+  const ar=$('#hpArena'),r=b.getBoundingClientRect(),a=ar.getBoundingClientRect();
+  const cx=r.left+r.width/2,cy=r.top+r.height/2;
+  b.remove();puff(cx,cy,10,64);
+  const w=document.createElement('span');w.className='hp-word';w.textContent=HW[hpN];
+  w.style.left=Math.max(46,Math.min(a.width-46,cx-a.left))+'px';
+  w.style.top=Math.max(34,cy-a.top)+'px';
+  ar.appendChild(w);setTimeout(()=>w.remove(),1400);
+  hpN++;hpPaint();
+  if(hpN>=HW.length)hpEnd();
+}
+function hpEnd(){
+  hpWin=true;hpPause();pgDone.pop=true;
+  const ar=$('#hpArena');ar.querySelectorAll('.hp').forEach(x=>x.remove());
+  $('#hpNote').textContent='14 for the 14th 🎂 happy birthday, Afra';
+  hpPaint();
+  const r=ar.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2);
+}
+function hpRun(){
+  hpPause();
+  $('#hpArena').querySelectorAll('.hp').forEach(x=>x.remove());
+  for(let k=0;k<4;k++)setTimeout(hpSpawn,k*380);
+  hpT=setInterval(()=>{if($('#sPop').hidden){hpPause();return}if(!document.hidden)hpSpawn()},850);
+}
+function hpOpen(){if(hpWin)hpReset();hpRun()}
+$('#hpAgain').addEventListener('click',()=>{hpReset();hpRun()});
+hpPaint();
+
+/* Little surprise · tap the kitty paw */
+const pawG=document.querySelector('.paw-group');
+if(pawG)pawG.addEventListener('click',e=>{say('mrrp 🐾');puff(e.clientX,e.clientY,8,56)});
 </script>
 </body>
 </html>
